@@ -1,0 +1,105 @@
+/* src/index.css */
+
+/* Reset أساسي + خطوط عربي */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  direction: rtl;
+  text-align: right;
+}
+
+/* الألوان الرئيسية للمشروع */
+:root {
+  --primary-red: #b91c1c;
+  --primary-red-dark: #991b1b;
+  --primary-red-light: #dc2626;
+  --bg-light: #fef2f2;
+  --bg-gradient-start: #fef2f2;
+  --bg-gradient-end: #fee2e2;
+  --text-dark: #1f2937;
+  --text-muted: #4b5563;
+  --border-light: #e5e7eb;
+  --success-green: #16a34a;
+  --success-green-dark: #15803d;
+}
+
+/* الخلفية العامة لكل الصفحات */
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* تحسين الـ links */
+a {
+  color: var(--primary-red);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--primary-red-dark);
+}
+
+/* تحسين الأزرار العامة */
+button, .btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* تحسين الـ inputs */
+input, textarea, select {
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-red) !important;
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.15);
+}
+
+/* تحسين الـ headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+/* للعناصر اللي فيها direction rtl */
+.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* إزالة الـ outline الافتراضي في حالة الـ focus للأجهزة التي تدعم keyboard */
+:focus-visible {
+  outline: 3px solid var(--primary-red);
+  outline-offset: 2px;
+}
+
+/* Media Queries للتحكم في الأحجام */
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  .text-xl { font-size: 1.125rem; }
+}
+
+@media (min-width: 1024px) {
+  .max-w-5xl { max-width: 80rem; }
+}
